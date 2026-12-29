@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Alalaam: people and cities</title>
+<meta name="description" content="Follow one life, or one city, and see whose paths crossed."/>
+<meta property="og:title" content="Alalaam: people and cities"/>
+<meta property="og:description" content="Follow one life, or one city, and see whose paths crossed."/>
+<meta property="og:type" content="website"/>
+<meta name="theme-color" content="#F6F7F9"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="preload" href="/fonts/tajawal-arabic-800-normal.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="/fonts/tajawal.css"/>
+<link rel="stylesheet" href="/crossings/crossings.css"/>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><span data-t="brand"></span><small data-t="brandSub"></small></a>
+  <nav class="views"><button type="button" id="v-person"></button><button type="button" id="v-city"></button></nav>
+  <button type="button" class="find" id="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span></span></button>
+  <button type="button" class="lang" id="lang"></button>
+</header>
+
+<main>
+  <section class="who" id="who" aria-live="polite"></section>
+
+  <section class="map" aria-labelledby="map-h">
+    <div class="map-top">
+      <h2 id="map-h"></h2>
+      <fieldset class="seg" id="seg"><legend class="vh" data-t="segL"></legend></fieldset>
+    </div>
+    <ul class="key" id="key"></ul>
+    <div class="grid">
+      <div class="scroll" id="scroll" tabindex="0" role="region"><div class="chart" id="chart"></div></div>
+      <aside class="now" id="now"></aside>
+    </div>
+  </section>
+
+  <section class="life" id="life"></section>
+  <footer class="foot" id="foot"></footer>
+</main>
+
+<footer class="site"><a class="s-name" href="/"><b data-t="brand"></b><span data-t="brandSub"></span></a><nav><a href="/about" data-t="about"></a></nav></footer>
+
+<dialog class="finder" id="finder" aria-labelledby="finder-h">
+  <div class="f-top"><h2 id="finder-h"></h2><button type="button" class="x" id="finder-x"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div>
+  <label class="vh" for="q" data-t="findP"></label>
+  <input id="q" type="search" autocomplete="off"/>
+  <div class="f-list" id="flist"></div>
+</dialog>
+
+<script src="/crossings/data.js"></script>
+<script src="/crossings/bios.js"></script>
+<script src="/crossings/narrations.js"></script>
+<script src="/crossings/sayings.js"></script>
+<script src="/crossings/crossings.js"></script>
+</body>
+</html>
