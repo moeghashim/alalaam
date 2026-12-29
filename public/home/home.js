@@ -2,7 +2,7 @@
 (function () {
   const { P, CITIES, FIELDS, TIES, MIN, MAX } = window.CX, NARR = window.NARR, N = NARR.ibnmain, $ = (id) => document.getElementById(id);
   const UI = {
-    brand: ["Alalaam", "الأعلام"], brandSub: ["Who lived beside whom", "من عاصر من"], people: ["People", "الأشخاص"], cities: ["Cities", "المدن"], told: ["Narrations", "الروايات"], about: ["About", "عن الموقع"],
+    brand: ["Alalaam", "الأعلام"], brandSub: ["Who lived beside whom", "من عاصر من"], people: ["People", "الأشخاص"], cities: ["Cities", "المدن"], told: ["Narrations", "الروايات"], about: ["About", "عن الموقع"], board: ["Project plan on the Whiteboard", "خطة المشروع على السبورة"],
     h1: ["Every great life had neighbours", "لكل عَلَمٍ جيران"],
     lead: ["Find a figure in Islamic history: a scholar, a poet, a doctor or a ruler. See who taught them, who learned from them, and who lived in the same city.", "ابحث عن عَلَمٍ من أعلام التاريخ الإسلامي: عالِم أو شاعر أو طبيب أو حاكم. وانظر من علّمه، ومن أخذ عنه، ومن سكن مدينته."],
     eH: ["Fifteen Hijri centuries", "خمسة عشر قرنًا هجريًّا"], eT: ["The goal is every century, from the first to today. The number shows how many figures we have. Choose a century that has a number.", "غايتنا كل القرون، من الأول إلى اليوم. والرقم عدد من لدينا من الأعلام. اختر قرنًا فيه رقم."], cName: [(k) => k + (k > 3 ? "th" : ["", "st", "nd", "rd"][k]) + " century AH", (k) => "القرن " + n(k) + " الهجري"], soon: ["no figures yet", "لا أعلام بعد"], cAll: ["Show all", "عرض الكل"],
