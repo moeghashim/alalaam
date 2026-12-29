@@ -1,0 +1,16 @@
+/* The plan. Colours and type come from crossings.css, page frame from about.css. */
+.pl-key{display:flex;flex-wrap:wrap;gap:6px 32px;margin-top:20px}.pl-key li{display:flex;align-items:center;gap:10px;font-size:17px;color:var(--ink-2)}.pl-key i{width:34px;height:16px;border-radius:2px}
+.pl-used{background:var(--ink);border:2px solid var(--ink)}.pl-next{background:var(--bg);border:2px solid var(--ink)}.pl-none{background:var(--bg);border:2px dashed var(--ink-3)}
+.pl-chart{margin-top:26px}
+.pl-row{display:grid;grid-template-columns:minmax(220px,400px) minmax(0,1fr);gap:6px clamp(20px,3vw,48px);align-items:center;padding:12px 0 10px;border-top:1px solid var(--line)}
+.pl-chart h3{margin:0;padding:30px 0 10px;font-weight:700;font-size:20px;line-height:1.3}
+.pl-name b{display:block;font-weight:700;font-size:20px;line-height:1.35;text-wrap:balance}.pl-name small{display:block;font-size:16px;line-height:1.4;color:var(--ink-3)}
+.pl-track{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));align-items:center;align-self:stretch;min-height:34px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/15));border-right:1px solid var(--line)}
+.pl-track>i{height:26px;border-radius:3px;margin-inline:2px 1px}
+.pl-head{position:sticky;top:0;z-index:5;background:var(--bg);border-top:0;border-bottom:2px solid var(--ink)}.pl-head+.pl-row{border-top:0}
+.pl-track span{text-align:center;font-size:18px;font-weight:700;line-height:1;padding-top:4px;font-variant-numeric:tabular-nums}.pl-track .zero{font-weight:400;color:var(--ink-3)}
+.pl-note{margin-top:22px;font-size:17px;color:var(--ink-3);max-width:44em}
+.pl-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px clamp(24px,4vw,64px);margin-top:26px}
+.pl-steps h3{display:flex;gap:12px;font-weight:800;font-size:clamp(24px,2.3vw,32px);line-height:1.25}.pl-steps h3 span{color:var(--ink-3)}
+.pl-steps p{margin-top:8px;font-size:19px;line-height:1.55;color:var(--ink-2);max-width:26em;text-wrap:pretty}.pl-steps p.pl-now{margin-top:12px;font-size:18px;font-weight:700;color:var(--ink)}
+@media (max-width:860px){.pl-row{grid-template-columns:1fr}.pl-steps{grid-template-columns:1fr}.pl-track span{font-size:15px}.pl-track{min-height:28px}.pl-track>i{height:20px}}
