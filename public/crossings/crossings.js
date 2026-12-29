@@ -3,7 +3,7 @@
   const { P, CITIES, FIELDS, TIES, SRC, MIN, MAX, cityOrder } = window.CX;
   const $ = (id) => document.getElementById(id);
   const UI = {
-    brand: ["Alalaam", "الأعلام"], brandSub: ["Who lived beside whom", "من عاصر من"], about: ["About", "عن الموقع"], board: ["Project plan on the Whiteboard", "خطة المشروع على السبورة"], find: ["Choose a person", "اختر شخصية"], findH: ["Choose a person", "اختر شخصية"], findP: ["Search by name, field or city", "ابحث بالاسم أو المجال أو المدينة"],
+    brand: ["Alalaam", "الأعلام"], brandSub: ["Who lived beside whom", "من عاصر من"], about: ["About", "عن الموقع"], plan: ["The plan", "الخطة"], find: ["Choose a person", "اختر شخصية"], findH: ["Choose a person", "اختر شخصية"], findP: ["Search by name, field or city", "ابحث بالاسم أو المجال أو المدينة"],
     noRes: ["No person matches. Try a city or a field.", "لا نتيجة. جرّب مدينة أو مجالًا."], close: ["Close", "إغلاق"],
     mapH: ["Who was where, and when", "من كان أين، ومتى"], segL: ["Which people to show", "من يظهر في الرسم"],
     all: ["All fields", "كل المجالات"], other: ["Other fields only", "مجالات أخرى فقط"], same: ["Same field only", "المجال نفسه فقط"],

@@ -5,7 +5,7 @@
 .ab .p-t{margin:12px 0 0}
 .books{margin-top:16px}.books li{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px clamp(24px,5vw,80px);align-items:center;padding:20px 0 16px;border-top:1px solid var(--line-2)}
 .books h4{margin:0;font-weight:800;font-size:clamp(25px,2.8vw,40px);line-height:1.35;text-align:right;text-wrap:balance}[dir=ltr] .books h4{text-align:left}.books .tr{font-size:18px;color:var(--ink-2)}
-.meta p{font-size:18px;font-weight:700}.meta .on{font-weight:400;color:var(--ink-2)}.cs{display:flex;gap:3px;margin-top:9px;max-width:330px}.cs i{flex:1;height:12px;border:1px solid var(--line-2);border-radius:1px}.cs .y{background:var(--ink);border-color:var(--ink)}
+.meta p{font-size:18px;font-weight:700}.meta .on{font-weight:400;color:var(--ink-2)}.meta .cv{font-weight:400;margin-top:6px}.cs{display:flex;gap:3px;margin-top:5px;max-width:330px}.cs i{flex:1;height:12px;border:1px solid var(--line-2);border-radius:1px}.cs .y{background:var(--ink);border-color:var(--ink)}
 .how{margin:18px 0 0}.how div{display:grid;grid-template-columns:minmax(160px,320px) minmax(0,40em);gap:2px clamp(24px,5vw,80px);padding:16px 0 12px;border-top:1px solid var(--line-2)}.how dt{font-weight:700;font-size:22px;line-height:1.35}.how dd{margin:0;font-size:19px;line-height:1.6;color:var(--ink-2)}
 .last summary{min-height:44px;padding-top:10px;margin-top:12px;font-weight:700;font-size:18px;color:var(--blue-2);cursor:pointer}.last ul{columns:2 340px;column-gap:48px;margin-top:10px}.last li{break-inside:avoid;padding:7px 0 4px;font-size:17px}
 @media (max-width:760px){.ab-hero,.books li,.how div{grid-template-columns:1fr}}

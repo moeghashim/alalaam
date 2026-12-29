@@ -1,6 +1,5 @@
 // Checks the site before it goes live. No packages needed. Any fault stops with exit code 1.
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm';
-const BOARD = 'https://claude.ai/artifact/KhPuKFwZFx4f2HzpeHV4m6';
 const R = 'public', bad = [], err = (...a) => bad.push(a.join(' ')), walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])), files = walk(R);
 // 1. every script parses
 for (const f of files.filter((x) => x.endsWith('.js'))) try { new vm.Script(fs.readFileSync(f, 'utf8'), { filename: f }); } catch (e) { err(f, e.message); }
@@ -13,7 +12,7 @@ for (const [id, N] of Object.entries(w.NARR)) { const known = (x) => N.who[x] ||
   N.qs.forEach((q) => q.r.forEach((r) => { known(r.w) || err(id, q.id, 'unknown narrator', r.w); chain(q.id, r.c); })); (N.said || []).forEach((s) => { known(s.s) || err(id, 'unknown speaker', s.s); chain('saying', s.c); }); (N.vers || []).forEach((v) => v.vs.forEach((x) => x.path.forEach((y) => known(y) || err(id, v.id, 'unknown narrator', y)))); }
 // 3. every link and file on our own site exists; no draft or private link is left
 const page = (u) => { const c = u.split('#')[0].split('?')[0]; return c === '/' ? 'index.html' : /\.\w+$/.test(c) ? c.slice(1) : c.slice(1) + '.html'; };
-for (const f of files.filter((x) => /\.(html|js|css)$/.test(x))) { const s = fs.readFileSync(f, 'utf8'); if (/claude\.ai/.test(s.replaceAll(BOARD, ''))) err(f, 'has a claude.ai link that is not the Whiteboard'); if (/(Home|About|Crossings)\.html/.test(s)) err(f, 'has an old page name');
+for (const f of files.filter((x) => /\.(html|js|css)$/.test(x))) { const s = fs.readFileSync(f, 'utf8'); if (/claude\.ai/.test(s)) err(f, 'has a claude.ai link'); if (/(Home|About|Plan|Crossings)\.html/.test(s)) err(f, 'has an old page name');
   for (const m of s.matchAll(/(?:href|src)\s*=\s*"(\/[^"]*)"|url\((\/[^)]*)\)/g)) { const u = m[1] || m[2]; if (!fs.existsSync(path.join(R, page(u)))) err(f, 'dead link', u); } }
 if (bad.length) { console.error(bad.join('\n') + `\n\n${bad.length} fault(s)`); process.exit(1); }
 console.log(`OK: ${Object.keys(P).length} people, ${TIES.length} ties, ${w.BOOKS.length} books, ${files.length} files`);
