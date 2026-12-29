@@ -158,16 +158,19 @@ create function need_review() returns trigger language plpgsql as $$ begin
   if tg_op = 'UPDATE' and old.state = 'published' and new.state = 'published' then
     raise exception '% % is published: move it back to draft before you change it', tg_table_name, old.id; end if;
   if new.state = 'published' then
-    if tg_op = 'UPDATE' then new.changed_at := old.changed_at; end if;
+    if tg_op = 'UPDATE' then
+      if (to_jsonb(new) - 'state' - 'changed_at') is distinct from (to_jsonb(old) - 'state' - 'changed_at') then
+        raise exception '% %: do not change the text and publish it in one step', tg_table_name, new.id; end if;
+      new.changed_at := old.changed_at; end if;
     if not exists (select 1 from review r where r.target = tg_table_name and r.target_id = new.id and r.decision = 'published' and r.at > new.changed_at)
     then raise exception '% % has no human review of its latest text', tg_table_name, new.id; end if;
   else new.changed_at := clock_timestamp(); end if;
   return new; end $$;
 create function parts_locked() returns trigger language plpgsql as $$ declare bad boolean; begin
   if tg_table_name = 'quote_part' then
-    select exists (select 1 from report r where r.state = 'published' and r.quote_id = (case when tg_op = 'INSERT' then new.quote_id else old.quote_id end)) into bad;
+    select exists (select 1 from report r where r.state = 'published' and r.quote_id = any (array[case when tg_op <> 'INSERT' then old.quote_id end, case when tg_op <> 'DELETE' then new.quote_id end])) into bad;
   else
-    select exists (select 1 from report r join chain c on c.report_id = r.id where r.state = 'published' and c.id = (case when tg_op = 'INSERT' then new.chain_id else old.chain_id end)) into bad; end if;
+    select exists (select 1 from report r join chain c on c.report_id = r.id where r.state = 'published' and c.id = any (array[case when tg_op <> 'INSERT' then old.chain_id end, case when tg_op <> 'DELETE' then new.chain_id end])) into bad; end if;
   if bad then raise exception 'this belongs to a published report: move the report back to draft first'; end if;
   if tg_op = 'DELETE' then return old; end if; return new; end $$;
 create trigger parts_locked before insert or update or delete on quote_part for each row execute function parts_locked();
