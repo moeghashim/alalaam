@@ -1,7 +1,7 @@
 (function () {
   const { SRC } = window.CX, B = window.BOOKS, $ = (id) => document.getElementById(id);
   const UI = {
-    brand: ["Alalaam", "الأعلام"], brandSub: ["Who lived beside whom", "من عاصر من"], people: ["People", "الأشخاص"], cities: ["Cities", "المدن"], told: ["Narrations", "الروايات"], about: ["About", "عن الموقع"],
+    brand: ["Alalaam", "الأعلام"], brandSub: ["Who lived beside whom", "من عاصر من"], people: ["People", "الأشخاص"], cities: ["Cities", "المدن"], told: ["Narrations", "الروايات"], about: ["About", "عن الموقع"], board: ["Project plan on the Whiteboard", "خطة المشروع على السبورة"],
     h1: ["About Alalaam", "عن الأعلام"],
     p1: ["Alalaam is about the figures of Islamic history: scholars, poets, doctors, scientists and rulers. A book tells you about one person at a time. Here you also see who was around that person.", "الأعلام موقع عن أعلام التاريخ الإسلامي من علماء وشعراء وأطباء وحكّام. الكتاب يحدّثك عن شخص واحد، وهنا ترى أيضًا من كان حوله."],
     p2: ["You can see their teachers and students, the cities they lived in, and the people who lived there in the same years.", "ترى شيوخه وتلاميذه، والمدن التي سكنها، ومن سكنها معه في السنوات نفسها."],
