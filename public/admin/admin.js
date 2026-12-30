@@ -13,7 +13,7 @@
   async function load(id) { books = (await api('GET', 'books')).books; $('grid').hidden = $('add').hidden = false; const b = books.find((x) => x.id === id); show(b ? copy(b) : null); }
   function show(b) { now = b; dirty = false; $('grid').classList.toggle('open', !!b); drawList(); drawEdit(); }
   function open(b) { if (dirty) return say('Save or discard your changes first.', true); show(b); $('edit').querySelector('h2')?.focus(); if (matchMedia('(max-width:980px)').matches) scrollTo(0, 0); }
-  function say(t, bad) { const s = $('say'); if (!s) return; s.textContent = t; s.className = bad ? 'say bad' : 'say'; }
+  function say(t, bad) { const s = $('say'); if (!s) return; s.textContent = t; s.className = bad ? 'a-say bad' : 'a-say'; }
   function touch() { dirty = true; $('save').disabled = $('undo').disabled = false; say('Not saved yet'); }
 
   function drawList() {
@@ -52,7 +52,7 @@
         choice('State', { planned: 'We plan to use it', used: 'We already used it' }, b.status, (v) => { b.status = v; touch(); })),
       el('fieldset', {}, el('legend', {}, 'Where to get it'), hint('This tells us where the text is. The site can\'t fetch from Shamela by itself yet, because Shamela is not connected to it.'), choice('Source', { shamela: 'Shamela', other: 'Another place' }, b.origin, (v) => { b.origin = v; touch(); }),
         el('div', { className: 'f2' }, field('Book number in Shamela, or its name there', 'origin_key', { maxLength: 200 }), field('Link', 'url', { type: 'url', maxLength: 1000, placeholder: 'https://' }))),
-      el('div', { className: 'a-save' }, el('button', { type: 'button', className: 'b-main', id: 'save', disabled: true, onclick: save }, b.id ? 'Save' : 'Add this book'), el('button', { type: 'button', className: 'b-text', id: 'undo', disabled: true, onclick: () => show(b.id ? copy(books.find((x) => x.id === b.id)) : null) }, 'Discard changes'), el('span', { className: 'say', id: 'say', role: 'status' })),
+      el('div', { className: 'a-save' }, el('button', { type: 'button', className: 'b-main', id: 'save', disabled: true, onclick: save }, b.id ? 'Save' : 'Add this book'), el('button', { type: 'button', className: 'b-text', id: 'undo', disabled: true, onclick: () => show(b.id ? copy(books.find((x) => x.id === b.id)) : null) }, 'Discard changes'), el('span', { className: 'a-say', id: 'say', role: 'status' })),
       ...(b.id ? [comments(), contents(), removal()] : []));
   }
   async function save() {
@@ -60,18 +60,18 @@
     try { const { id } = await api(b.id ? 'PUT' : 'POST', b.id ? `books/${b.id}` : 'books', b); await load(id); say('Saved'); } catch (e) { btn.disabled = false; say(e.message, true); }
   }
   /* these three act at once. They keep the unsaved changes of the form */
-  async function act(out, work, done) { out.className = 'say'; out.textContent = 'Working…'; try { const r = await work(), fresh = (await api('GET', 'books')).books; books = fresh; const f = books.find((x) => x.id === now.id); if (f) { now.comments = f.comments; now.headings = f.headings; } drawList(); done(r); } catch (e) { out.className = 'say bad'; out.textContent = e.message; } }
+  async function act(out, work, done) { out.className = 'a-say'; out.textContent = 'Working…'; try { const r = await work(), fresh = (await api('GET', 'books')).books; books = fresh; const f = books.find((x) => x.id === now.id); if (f) { now.comments = f.comments; now.headings = f.headings; } drawList(); done(r); } catch (e) { out.className = 'a-say bad'; out.textContent = e.message; } }
   function comments() {
-    const out = el('span', { className: 'say', role: 'status' }), t = el('textarea', { id: 'f-new', maxLength: 4000, dir: 'auto' }), again = () => { const n = comments(); p.replaceWith(n); return n; };
+    const out = el('span', { className: 'a-say', role: 'status' }), t = el('textarea', { id: 'f-new', maxLength: 4000, dir: 'auto' }), again = () => { const n = comments(); p.replaceWith(n); return n; };
     const p = part('Comments', now.comments.length ? null : hint('No comments yet.'), el('ul', { className: 'a-com' }, ...now.comments.map((c) => el('li', {}, el('p', { dir: 'auto' }, c.body), el('div', {}, new Date(`${c.at.replace(' ', 'T')}Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), el('button', { type: 'button', className: 'b-text', 'aria-label': 'Delete this comment', onclick: (e) => sure(e.target, 'Delete it?', () => act(out, () => api('DELETE', `comments/${c.id}`), again)) }, 'Delete'))))),
       el('div', { className: 'f' }, el('label', { htmlFor: 'f-new' }, 'New comment'), t), el('div', { className: 'row' }, el('button', { type: 'button', className: 'b-line', onclick: () => act(out, () => api('POST', `books/${now.id}/comments`, { body: t.value }), () => again().querySelector('textarea').focus()) }, 'Add comment'), out)); return p;
   }
   function contents() {
-    const out = el('span', { className: 'say', role: 'status' }), n = el('p', { className: 'a-hint' }), count = () => { n.textContent = now.headings ? `${now.headings.toLocaleString('en')} lines are saved.` : 'Nothing is saved yet.'; }, f = el('input', { type: 'file', id: 'f-csv', accept: '.csv,text/csv' }); count();
+    const out = el('span', { className: 'a-say', role: 'status' }), n = el('p', { className: 'a-hint' }), count = () => { n.textContent = now.headings ? `${now.headings.toLocaleString('en')} lines are saved.` : 'Nothing is saved yet.'; }, f = el('input', { type: 'file', id: 'f-csv', accept: '.csv,text/csv' }); count();
     f.addEventListener('change', () => { const file = f.files[0]; if (!file) return; act(out, async () => { if (file.size > 8e6) throw new Error('The file is too large. The limit is 8 MB.'); return api('POST', `books/${now.id}/contents`, await file.text(), 'text/csv'); }, (r) => { count(); out.textContent = `Added ${r.added.toLocaleString('en')} of ${r.lines.toLocaleString('en')} lines.${r.added < r.lines ? ' The others were here already.' : ''}`; }).finally(() => { f.value = ''; }); });
     return part('Contents list', hint('This is how you bring in the names today. Export the contents list of the book from Shamela as a CSV file, with the columns title_id, heading, volume and page. Then load it here.'), n, el('div', { className: 'f' }, el('label', { htmlFor: 'f-csv' }, 'CSV file'), f), el('div', { className: 'row' }, out));
   }
-  const removal = () => { const out = el('span', { className: 'say', role: 'status' }); return part('Delete this book', hint('This also deletes its ratings and comments. To hide a book, take it off the site instead.'), el('div', { className: 'row' }, el('button', { type: 'button', className: 'b-line', onclick: (e) => sure(e.target, 'Delete it for good?', async () => { try { await api('DELETE', `books/${now.id}`); dirty = false; await load(null); } catch (x) { out.className = 'say bad'; out.textContent = x.message; } }) }, 'Delete the book'), out)); };
+  const removal = () => { const out = el('span', { className: 'a-say', role: 'status' }); return part('Delete this book', hint('This also deletes its ratings and comments. To hide a book, take it off the site instead.'), el('div', { className: 'row' }, el('button', { type: 'button', className: 'b-line', onclick: (e) => sure(e.target, 'Delete it for good?', async () => { try { await api('DELETE', `books/${now.id}`); dirty = false; await load(null); } catch (x) { out.className = 'a-say bad'; out.textContent = x.message; } }) }, 'Delete the book'), out)); };
   /* the second press does it. The question goes away after 5 seconds */
   function sure(btn, question, go) { const back = () => { btn.textContent = btn.dataset.was; delete btn.dataset.sure; }; if (btn.dataset.sure) { clearTimeout(Number(btn.dataset.sure)); back(); return go(); } btn.dataset.was = btn.textContent; btn.textContent = question; btn.dataset.sure = setTimeout(back, 5000); }
 
