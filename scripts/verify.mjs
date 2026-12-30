@@ -10,9 +10,9 @@ for (const p of Object.values(P)) { if (!FIELDS[p.field]) err(p.id, 'unknown fie
 TIES.forEach((t) => { if (!P[t[0]] || !P[t[1]]) err('tie with an unknown person', t[0], t[1]); if (!SRC[t[4]]) err('tie without a source', t[0], t[1]); });
 for (const [id, N] of Object.entries(w.NARR)) { const known = (x) => N.who[x] || N.books[x]; const chain = (n, c) => c.forEach((k) => { if (!N.books[k.b]) err(id, n, 'unknown book', k.b); (k.v || []).forEach((x) => known(x) || err(id, n, 'unknown narrator', x)); });
   N.qs.forEach((q) => q.r.forEach((r) => { known(r.w) || err(id, q.id, 'unknown narrator', r.w); chain(q.id, r.c); })); (N.said || []).forEach((s) => { known(s.s) || err(id, 'unknown speaker', s.s); chain('saying', s.c); }); (N.vers || []).forEach((v) => v.vs.forEach((x) => x.path.forEach((y) => known(y) || err(id, v.id, 'unknown narrator', y)))); }
-// 3. every link and file on our own site exists; no draft or private link is left
+// 3. every link and file on our own site exists (the Worker answers /live, Cloudflare answers /cdn-cgi); no draft or private link is left
 const page = (u) => { const c = u.split('#')[0].split('?')[0]; return c === '/' ? 'index.html' : /\.\w+$/.test(c) ? c.slice(1) : c.slice(1) + '.html'; };
 for (const f of files.filter((x) => /\.(html|js|css)$/.test(x))) { const s = fs.readFileSync(f, 'utf8'); if (/claude\.ai/.test(s)) err(f, 'has a claude.ai link'); if (/(Home|About|Plan|Crossings)\.html/.test(s)) err(f, 'has an old page name');
-  for (const m of s.matchAll(/(?:href|src)\s*=\s*"(\/[^"]*)"|url\((\/[^)]*)\)/g)) { const u = m[1] || m[2]; if (!fs.existsSync(path.join(R, page(u)))) err(f, 'dead link', u); } }
+  for (const m of s.matchAll(/(?:href|src)\s*=\s*"(\/[^"]*)"|url\((\/[^)]*)\)/g)) { const u = m[1] || m[2]; if (!/^\/(live|cdn-cgi)\//.test(u) && !fs.existsSync(path.join(R, page(u)))) err(f, 'dead link', u); } }
 if (bad.length) { console.error(bad.join('\n') + `\n\n${bad.length} fault(s)`); process.exit(1); }
 console.log(`OK: ${Object.keys(P).length} people, ${TIES.length} ties, ${w.BOOKS.length} books, ${files.length} files`);

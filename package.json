@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/verify.mjs",
-    "verify": "node scripts/verify.mjs",
+    "verify": "node scripts/verify.mjs && node --no-warnings --test test/*.test.mjs",
     "deploy": "npm run verify && npx wrangler@4.177.0 deploy"
   }
 }
