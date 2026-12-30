@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>About Alalaam</title>
+<meta name="description" content="What Alalaam is, how to read it, and the books it uses."/>
+<meta property="og:title" content="About Alalaam"/>
+<meta property="og:description" content="What Alalaam is, how to read it, and the books it uses."/>
+<meta property="og:type" content="website"/>
+<meta name="theme-color" content="#F6F7F9"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="preload" href="/fonts/tajawal-arabic-800-normal.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="/fonts/tajawal.css"/>
+<link rel="stylesheet" href="/crossings/crossings.css"/>
+<link rel="stylesheet" href="/home/home.css"/>
+<link rel="stylesheet" href="/about/about.css"/>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><span data-t="brand"></span><small data-t="brandSub"></small></a>
+  <nav class="h-nav"><a href="/crossings" data-t="people"></a><a href="/crossings#city/baghdad" data-t="cities"></a><a href="/crossings#told/ibnmain/age" data-t="told"></a></nav>
+  <button type="button" class="lang" id="lang"></button>
+</header>
+<main>
+  <section class="ab-hero"><h1 data-t="h1"></h1><div><p data-t="p1"></p><p data-t="p2"></p></div></section>
+
+  <section class="ab"><h2 data-t="bH"></h2><p class="p-t" data-t="bT"></p>
+    <h3 data-t="readH"></h3><ul class="books" id="read"></ul>
+    <h3 data-t="nextH"></h3><p class="p-t" data-t="nextT"></p><ul class="books" id="next"></ul>
+  </section>
+
+  <section class="ab"><h2 data-t="howH"></h2><dl class="how" id="how"></dl></section>
+
+  <section class="ab last"><h2 data-t="webH"></h2><p class="p-t" data-t="webT"></p><details><summary id="web-n"></summary><ul id="web"></ul></details></section>
+</main>
+
+<footer class="site"><a class="s-name" href="/"><b data-t="brand"></b><span data-t="brandSub"></span></a><nav><a href="/about" aria-current="page" data-t="about"></a><a href="/plan" data-t="plan"></a></nav></footer>
+<script src="/crossings/data.js"></script>
+<script src="/about/books.js"></script>
+<script src="/demo/sample.js"></script>
+<script src="/about/about.js"></script>
+</body>
+</html>
