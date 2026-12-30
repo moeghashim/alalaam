@@ -12,7 +12,5 @@
     "not_found_handling": "404-page",
     // Only these addresses run the Worker. Every other page is a plain file, as before
     "run_worker_first": ["/admin", "/admin/*", "/admin.html", "/live/*"]
-  },
-  // A new database. It is not the old "alalaam-db". Cloudflare makes it at the first deploy
-  "d1_databases": [{ "binding": "DB", "database_name": "alalaam-library" }]
+  }
 }

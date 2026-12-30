@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Admin | Alalaam</title>
+<meta name="robots" content="noindex"/>
+<meta name="theme-color" content="#F6F7F9"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="stylesheet" href="/fonts/tajawal.css"/>
+<link rel="stylesheet" href="/crossings/crossings.css"/>
+<link rel="stylesheet" href="/demo/admin.css"/>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/demo"><span lang="ar">الأعلام</span><small>Admin, trial copy. Nothing is saved.</small></a>
+  <nav class="a-nav"><a href="/about">See the public list</a></nav>
+</header>
+<main>
+  <div class="a-head"><div><h1>Books</h1><p id="sum" role="status">Loading the books…</p></div><button type="button" class="b-main" id="add" hidden>Add a book</button></div>
+  <div class="a-grid" id="grid" hidden>
+    <ul class="a-list" id="list" aria-label="Books"></ul>
+    <section class="a-edit" id="edit" aria-label="Book details"></section>
+  </div>
+</main>
+<script src="/about/books.js"></script>
+<script src="/demo/store.js"></script>
+<script src="/demo/admin.js"></script>
+</body>
+</html>
