@@ -56,8 +56,8 @@
       ...(b.id ? [comments(), contents(), removal()] : []));
   }
   async function save() {
-    const b = now, btn = $('save'); btn.disabled = true; say('Saving…');
-    try { const { id } = await api(b.id ? 'PUT' : 'POST', b.id ? `books/${b.id}` : 'books', b); await load(id); say('Saved'); } catch (e) { btn.disabled = false; say(e.message, true); }
+    const b = now, btn = $('save'), form = $('edit'); btn.disabled = true; form.inert = true; say('Saving…'); // no edits while it saves: the answer replaces the form
+    try { const { id } = await api(b.id ? 'PUT' : 'POST', b.id ? `books/${b.id}` : 'books', b); await load(id); say('Saved'); } catch (e) { btn.disabled = false; say(e.message, true); } finally { form.inert = false; }
   }
   /* these three act at once. They keep the unsaved changes of the form */
   async function act(out, work, done) { out.className = 'a-say'; out.textContent = 'Working…'; try { const r = await work(), fresh = (await api('GET', 'books')).books; books = fresh; const f = books.find((x) => x.id === now.id); if (f) { now.comments = f.comments; now.headings = f.headings; } drawList(); done(r); } catch (e) { out.className = 'a-say bad'; out.textContent = e.message; } }
