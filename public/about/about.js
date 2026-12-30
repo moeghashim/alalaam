@@ -4,7 +4,7 @@
   const all15 = Array.from({ length: 15 }, (_, i) => i + 1), cs = (b) => b.cs || all15.filter((k) => k >= b.c[0] && k <= b.c[1]), empty = all15.filter((k) => !B.some((b) => cs(b).includes(k)));
   const runs = (list) => list.reduce((o, k) => { const r = o[o.length - 1]; if (r && r[1] === k - 1) r[1] = k; else o.push([k, k]); return o; }, []);
   const and = (list, w) => (list.length < 2 ? list.join("") : list.slice(0, -1).join(w[0]) + w[1] + list[list.length - 1]);
-  const span = (list) => and(runs(list).map(([a, b]) => (a === b ? "the " + nth(a) : "the " + nth(a) + " to the " + nth(b))), [", ", " and "]), spanAr = (list) => and(runs(list).map(([a, b]) => (a === b ? n(a) : "من " + n(a) + " إلى " + n(b))), ["، و", " و"]);
+  const span = (list) => and(runs(list).map(([a, b]) => (a === b ? "the " + nth(a) : "the " + nth(a) + " to the " + nth(b))), [", ", " and "]), spanAr = (list) => and(runs(list).map(([a, b]) => (a === b ? n(a) : "من " + n(a) + " إلى " + n(b))), [" و", " و"]);
   const UI = {
     brand: ["Alalaam", "الأعلام"], brandSub: ["Who lived beside whom", "من عاصر من"], people: ["People", "الأشخاص"], cities: ["Cities", "المدن"], told: ["Narrations", "الروايات"], about: ["About", "عن الموقع"], plan: ["The plan", "الخطة"],
     h1: ["About Alalaam", "عن الأعلام"],
@@ -24,7 +24,7 @@
   function shelf(id, list) {
     const u = $(id); u.textContent = "";
     list.forEach((b) => { const li = el("li"), a = el("div"), m = el("div", "meta"), h = el("h4", "", b.ar), s = el("div", "cs"); h.lang = "ar"; h.dir = "rtl"; a.append(h); if (!L() && b.en) a.append(el("p", "tr", b.en));
-      const ks = cs(b), by = b.by[L()] || b.by[1 - L()], on = b.on[L()]; m.append(el("p", "", [by, b.d && t("died")(b.d)].filter(Boolean).join(L() ? "، " : ", ")), ...(!on || /^The \d+th century$/.test(b.on[0]) ? [] : [el("p", "on", on)]), ...(ks.length ? [el("p", "cv", t("cov")(ks))] : [])); all15.forEach((k) => s.append(el("i", ks.includes(k) ? "y" : ""))); s.setAttribute("aria-hidden", "true"); m.append(s); li.append(a, m); u.append(li); });
+      const ks = cs(b), by = b.by[L()] || b.by[1 - L()], on = b.on[L()]; const who = [by, b.d && t("died")(b.d)].filter(Boolean).join(L() ? "، " : ", "); m.append(...(who ? [el("p", "", who)] : []), ...(!on || /^The \d+th century$/.test(b.on[0]) ? [] : [el("p", "on", on)]), ...(ks.length ? [el("p", "cv", t("cov")(ks))] : [])); all15.forEach((k) => s.append(el("i", ks.includes(k) ? "y" : ""))); s.setAttribute("aria-hidden", "true"); m.append(s); li.append(a, m); u.append(li); });
   }
   function all() {
     const r = document.documentElement; r.lang = lang; r.dir = L() ? "rtl" : "ltr"; document.querySelectorAll("[data-t]").forEach((e) => { const v = t(e.dataset.t); e.textContent = typeof v === "function" ? v() : v; }); document.title = t("brand") + " — " + t("about"); $("lang").textContent = L() ? "English" : "العربية"; $("lang").lang = L() ? "en" : "ar";
