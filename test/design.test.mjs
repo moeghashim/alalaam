@@ -42,3 +42,12 @@ test('years and meetings are worked out', async () => {
   assert.deepEqual(await one('select y1, y2 from stay where subject_id = 1'), { y1: 815, y2: 848 }); assert.deepEqual(await one('select p1, p2, y1, y2 from could_have_met'), { p1: 1, p2: 2, y1: 830, y2: 840 }); assert.deepEqual((await db.prepare('select * from century_count').all()).results, [{ century: 2, people: 1 }, { century: 3, people: 1 }]); assert.equal((await one('select people from city_year where y = 835')).people, 2); assert.equal((await one('select level from figure_card where id = 1')).level, 2);
   await run("insert into claim (subject_id, kind, object_id, web_url) values (2, 'taught', 1, 'x')"); assert.equal(await one('select 1 from could_have_met'), null);
 });
+test('a new text never takes the approval of a deleted one', async () => {
+  const { run, one, no } = await start(); await run('insert into person (id) values (1)'); await run("insert into page (id, edition_id, vol, page, body) values (1, 1, 1, 1, 'x')"); await run('insert into quote (id) values (1)');
+  const add = { report: "insert into report (quote_id, kind) values (1, 'saying')", family: 'insert into family (code) values (null)', claim: "insert into claim (subject_id, kind, web_url) values (1, 'died', 'x')", wording: "insert into wording (target, target_id, role, lang, body) values ('quote', 1, 'note', 'en', 'x')" };
+  for (const [t, sql] of Object.entries(add)) {
+    const last = async () => (await one(`select max(id) as id from ${t}`)).id; await run(sql); const old = await last(); await run("insert into review (target, target_id, version, decision, reviewer) values (?, ?, 1, 'published', 'human:moe')", t, old);
+    await run(`delete from ${t} where id = ?`, old); await run(sql); assert.notEqual(await last(), old, t); await no(run(`update ${t} set state = 'published' where id = ?`, await last()), /no person approved/);
+    await no(run(sql.replace(' (', ' (id, ').replace('values (', `values (${old}, `)), /old review/);
+  }
+});

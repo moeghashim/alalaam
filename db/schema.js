@@ -71,8 +71,8 @@ const tables = [
   `create table quote_part (quote_id int not null references quote on delete cascade, seq int not null, page_id int not null references page,
     from_char int not null check (from_char >= 0), to_char int not null, primary key (quote_id, seq), check (to_char > from_char)) strict`,
   // family: tellings that go back to one saying or event. report: one telling in one book. The same words in three books = three rows
-  `create table family (id integer primary key, code text unique, root_person int references person, ${STATE}, run_id int references run) strict`,
-  `create table report (id integer primary key, quote_id int not null references quote, family_id int references family, version_no int, about_person int references person,
+  `create table family (id integer primary key autoincrement, code text unique, root_person int references person, ${STATE}, run_id int references run) strict`,
+  `create table report (id integer primary key autoincrement, quote_id int not null references quote, family_id int references family, version_no int, about_person int references person,
     kind text not null check (kind in ('event','saying','opinion','date','dream','poem')), ${STATE}, run_id int references run) strict`,
   `create index report_quote on report (quote_id)`,
   // complete 0: the book leaves names out. chain_step: position 0 = the first speaker; the last step is nearest to the book
@@ -88,7 +88,7 @@ const tables = [
   `create table place (id integer primary key, code text unique, parent_id int references place, name_ar text not null, name_en text not null, lat real, lon real) strict`,
   `create table question (id integer primary key, code text, about_person int not null references person, ask_en text not null, ask_ar text not null, unique (about_person, code)) strict`,
   `create table position (id integer primary key, question_id int not null references question, letter text not null, label_en text, label_ar text, unique (question_id, letter)) strict`,
-  `create table claim (id integer primary key, subject_id int not null references person,
+  `create table claim (id integer primary key autoincrement, subject_id int not null references person,
     kind text not null check (kind in ('born','died','stay','taught','met','served','peer','rival','family','role','wrote','other')),
     object_id int references person, place_id int references place, from_min int, from_max int, to_min int, to_max int,
     calendar text not null default 'AH' check (calendar in ('AH','CE')), position_id int references position,
@@ -106,7 +106,7 @@ const tables = [
   `create table pick (question_id int primary key references question, position_id int not null references position, why text not null, run_id int not null references run) strict`,
 
   // ===== 4. words for the reader, and the reviews. review.version = the exact version that the person read
-  `create table wording (id integer primary key, target text not null check (target in ('quote','question','family','person','judgement')), target_id int not null,
+  `create table wording (id integer primary key autoincrement, target text not null check (target in ('quote','question','family','person','judgement')), target_id int not null,
     role text not null check (role in ('translation','note','biography','title')), lang text not null, body text not null, ${STATE}, run_id int references run) strict`,
   `create table review (id integer primary key, target text not null check (target in ('report','claim','family','wording')), target_id int not null, version int not null,
     decision text not null check (decision in ('checked','published','rejected')), reviewer text not null check (reviewer like 'human:%'), note text, at text not null default ${NOW}) strict`,
@@ -114,12 +114,14 @@ const tables = [
 ];
 
 // ===== guards: the approval rules. A change of the text gives it a new version, and an old approval does not count for a new version
+// The tables with a review use autoincrement: a deleted number never comes back, so a new text cannot take an old approval
 const REVIEWED = {
   report: ['quote_id', 'family_id', 'version_no', 'about_person', 'kind'], family: ['code', 'root_person'], wording: ['target', 'target_id', 'role', 'lang', 'body'],
   claim: ['subject_id', 'kind', 'object_id', 'place_id', 'from_min', 'from_max', 'to_min', 'to_max', 'calendar', 'position_id', 'report_id', 'quote_id', 'web_url'],
 };
 const guards = Object.entries(REVIEWED).flatMap(([t, cols]) => [
   `create trigger ${t}_new before insert on ${t} when new.state = 'published' or new.version <> 1 begin select raise(abort, 'a new ${t} starts as a draft'); end`,
+  `create trigger ${t}_reused before insert on ${t} when exists (select 1 from review where target = '${t}' and target_id = new.id) begin select raise(abort, 'this number has an old review: let the database choose the number'); end`,
   `create trigger ${t}_locked before update of ${cols.join(', ')}, version on ${t} when old.state = 'published' or new.state = 'published' begin
     select raise(abort, 'do not change a published ${t}, and do not change and publish in one step: move it back to draft first'); end`,
   `create trigger ${t}_forward before update of version on ${t} when new.version <> old.version + 1 begin select raise(abort, 'the version only goes up'); end`,
