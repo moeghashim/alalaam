@@ -28,7 +28,7 @@
   /* the same count as the homepage: people with a stay in that century, inside the years 780 to 870 */
   const MIN = 780, MAX = 870, ce = (ah) => Math.floor(ah * 0.970224 + 621.5774), inC = (k) => { const a = Math.max(MIN, ce((k - 1) * 100 + 1)), b = Math.min(MAX, ce(k * 100)); return b < a ? 0 : folk.filter((p) => p.stays.some((s) => s[2] >= a && s[1] <= b)).length; };
   function row(name, sub, fill, cls) { const r = el("div", "pl-row" + (cls ? " " + cls : "")), a = el("div", "pl-name"), k = el("div", "pl-track"); a.append(el("b", "", name)); if (sub) a.append(el("small", "", sub)); fill(k); r.append(a, k); return r; }
-  const bar = (list, cls) => (k) => { k.setAttribute("role", "img"); k.setAttribute("aria-label", list.length ? t("cov")(list) : t("none")); runs(list).forEach(([a, b]) => { const i = el("i", cls); i.style.gridArea = "1 / " + a + " / 2 / " + (b + 1); k.append(i); }); };
+  const bar = (list, cls) => (k) => { if (!list.length) return; k.setAttribute("role", "img"); k.setAttribute("aria-label", t("cov")(list)); runs(list).forEach(([a, b]) => { const i = el("i", cls); i.style.gridArea = "1 / " + a + " / 2 / " + (b + 1); k.append(i); }); };
   function chart() {
     const o = $("pl"); o.textContent = "";
     o.append(row(t("cent"), "", (k) => all15.forEach((c) => k.append(el("span", "", n(c)))), "pl-head"));
