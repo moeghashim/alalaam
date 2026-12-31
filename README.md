@@ -4,7 +4,7 @@ Who lived beside whom in Islamic history. The public pages are plain files. One 
 
 - `public/`: the site. This folder goes to Cloudflare as it is.
 - `public/crossings/data.js`: people, stays and ties. `narrations.js` and `sayings.js`: reports with their chains.
-- `public/about/books.js`: the first book list. The homepage still counts from it. The About page and the plan page use it only when the database does not answer.
+- `public/about/books.js`: the first book list. The homepage, the About page and the plan page use it only when the database does not answer.
 - `public/admin.html`, `public/admin/`: the admin page.
 - `src/worker.js`: answers `/admin` and `/live/books.js`. `src/auth.js`: the login check. `src/books.js`: reads and saves the books.
 - `db/schema.js`: the database design (Cloudflare D1), with the approval rules. `src/pipeline.js`: the name matching. The site does not use the tables for people and reports yet.
