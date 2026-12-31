@@ -22,9 +22,9 @@ a{color:var(--blue-2)}
 .top{display:flex;align-items:center;gap:20px;padding-block:18px}
 .brand{font-weight:800;font-size:24px;line-height:1.3;color:var(--ink);text-decoration:none;}
 .brand small{display:block;font-size:14.5px;font-weight:400;line-height:1.25;color:var(--ink-3);white-space:nowrap}
-.views{display:flex;gap:4px;margin-inline:8px auto}
-.views button{min-height:44px;padding:4px 14px 0;font-weight:700;font-size:18px;color:var(--ink-3);border-bottom:4px solid transparent}
-.views button:hover{color:var(--blue-2)}.views [aria-current]{color:var(--ink);border-color:var(--blue)}
+/* the menu of every page. The open section has a blue line, which takes no space, so the words never move */
+.h-nav{display:flex;gap:4px 26px;margin-inline:18px auto}.h-nav a{display:inline-flex;align-items:center;min-height:44px;padding-top:4px;color:var(--ink);font-weight:700;font-size:18px;text-decoration:none}.h-nav a:hover{color:var(--blue-2);text-decoration:underline;text-underline-offset:6px}
+.h-nav [aria-current],.h-nav [aria-current]:hover{text-decoration:underline 4px var(--blue);text-underline-offset:9px}
 .find{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 14px;background:var(--ink);color:#fff;font-weight:500;border-radius:3px;transition:background .2s}
 [dir=rtl] .find{padding:0 14px 0 18px}
 .find:hover{background:var(--blue-2)}
@@ -292,7 +292,7 @@ mark{background:#FFE9A8;color:inherit;padding:.12em .2em 0;border-radius:2px;box
 @media (max-width:620px){
   :root{--lane:92px}
   .find span{display:none}.find,[dir=rtl] .find{padding:0 13px}
-  .top{flex-wrap:wrap;gap:10px 14px}.views{order:3;width:100%;margin:0;border-bottom:1px solid var(--line)}.brand{margin-inline-end:auto}
+  .top{flex-wrap:wrap;gap:4px 14px}.brand{margin-inline-end:auto}.h-nav{order:3;width:100%;gap:4px 20px;margin:0;border-bottom:1px solid var(--line)}.h-nav a{font-size:17px}
   .ties{grid-template-columns:1fr}
   .lane b{position:sticky;display:block;height:100%;background:var(--bg);z-index:5;font-size:14px;padding-top:7px;box-shadow:inset 0 1px var(--line)}.lane.mine b{font-size:16px}
   .chart{min-width:700px}

@@ -1,5 +1,4 @@
-/* Homepage. Colours and type come from crossings.css. */
-.h-nav{display:flex;gap:4px 26px;margin-inline:18px auto}.h-nav a{display:inline-flex;align-items:center;min-height:44px;padding-top:4px;color:var(--ink);font-weight:700;font-size:18px;text-decoration:none}.h-nav a:hover{color:var(--blue-2);text-decoration:underline;text-underline-offset:6px}
+/* Homepage. Colours, type and the menu come from crossings.css. */
 .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px clamp(28px,5vw,88px);align-items:end;padding-block:clamp(26px,5vw,72px) clamp(40px,5vw,76px)}
 .hero h1{font-weight:800;font-size:clamp(46px,7vw,108px);line-height:.98;letter-spacing:-.028em;text-wrap:balance}[dir=rtl] .hero h1{letter-spacing:0;line-height:1.15}
 .ask label{display:block;font-size:20px;color:var(--ink-2);max-width:32em;text-wrap:pretty}
@@ -34,5 +33,5 @@
 .met{margin-top:clamp(76px,9vw,140px);border-top:2px solid var(--ink);padding-top:26px}.met ul{margin-top:18px}.met li{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:4px clamp(24px,4vw,64px);align-items:center;padding:18px 0 14px;border-bottom:1px solid var(--line)}.met h3{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;margin:0;font-weight:800;font-size:clamp(25px,2.9vw,42px);line-height:1.15}.met h3 a{color:var(--ink);text-decoration:none}.met h3 a:hover{color:var(--blue-2);text-decoration:underline;text-underline-offset:7px}.met h3 small{display:block;font-size:16px;font-weight:400;color:var(--ink-3)}.met i{font-style:normal;font-weight:400;font-size:.62em;color:var(--ink-3)}.met p{font-size:20px;color:var(--ink-2);max-width:30em;text-wrap:pretty}
 @media (max-width:860px){.cent,.met li{grid-template-columns:1fr}.cent ol{grid-template-columns:repeat(5,minmax(0,1fr))}.cent li>*{height:62px}}
 @media (max-width:860px){.hero,.tell{grid-template-columns:1fr}.big small{display:block;margin:4px 0 0}.h-say{min-height:190px}}
-@media (max-width:620px){.h-nav{gap:4px 20px}.h-nav a{font-size:17px}.top{flex-wrap:wrap;gap:4px 14px}.brand{margin-inline-end:auto}.h-nav{order:3;width:100%;margin:0;border-bottom:1px solid var(--line)}.places a{grid-template-columns:104px minmax(0,1fr) 74px;gap:0 12px}.bars{height:54px}.bars i{margin:0}}
+@media (max-width:620px){.places a{grid-template-columns:104px minmax(0,1fr) 74px;gap:0 12px}.bars{height:54px}.bars i{margin:0}}
 @media (min-width:861px) and (max-width:1240px){.cent li>*{padding-inline:5px 2px}.cent b{font-size:20px}}
