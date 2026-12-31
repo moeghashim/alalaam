@@ -24,7 +24,7 @@ The database is `alalaam-library`. The first deploy makes it. The older `alalaam
 
 ## Commands
 
-- `make verify`: checks scripts, data, links, the login, the admin area and the database rules. It must pass before a merge.
+- `make verify`: checks scripts, data, links, the menus (every public page has those of the homepage), the login, the admin area and the database rules. It must pass before a merge.
 - `make dev`: opens the site on your computer. `/admin` is locked there, because Access is not in front of it.
 - `make deploy`: checks, then sends the site to Cloudflare. You must be signed in (`npx wrangler login`).
 

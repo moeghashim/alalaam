@@ -20,7 +20,7 @@
     c: ["c. ", "نحو "], showAll: ["Show all", "عرض الكل"], chartL: ["Chart of cities and years. The same facts are in the list below.", "رسم المدن والسنوات. المعلومات نفسها في القائمة أدناه."],
   };
   Object.assign(UI, {
-    people: ["People", "الأشخاص"], cities: ["Cities", "المدن"], findC: ["Choose a city", "اختر مدينة"], findCP: ["Search by city", "ابحث باسم المدينة"], noCity: ["No city matches.", "لا توجد مدينة بهذا الاسم."],
+    people: ["People", "الأشخاص"], cities: ["Cities", "المدن"], told: ["Narrations", "الروايات"], findC: ["Choose a city", "اختر مدينة"], findCP: ["Search by city", "ابحث باسم المدينة"], noCity: ["No city matches.", "لا توجد مدينة بهذا الاسم."],
     mapC: ["Who was in %, and when", "من كان في %، ومتى"], howMany: ["How many", "العدد"], born: ["b. ", "و "], died: ["d. ", "ت "], inColl: [" in this collection, 780–870", " في هذه المجموعة، ٧٨٠–٨٧٠"],
     came: ["Came from", "قدموا من"], left: ["Left for", "رحلوا إلى"], longest: ["Longest stays", "أطول الإقامات"], yrs: [(k) => (k === 1 ? "1 year" : k + " years"), (k) => (k === 1 ? "سنة" : k === 2 ? "سنتان" : k <= 10 ? n(k) + " سنوات" : n(k) + " سنة")],
     kIn: ["In the city in the chosen year", "في المدينة في السنة المختارة"], kOut: ["There in other years", "فيها في سنوات أخرى"], kPick: ["Select a line to see who that person could have met here", "اختر خطًّا لترى من ربما التقى به صاحبه هنا"],
@@ -243,7 +243,7 @@
     rtl = lang === "ar"; document.documentElement.lang = lang; document.documentElement.dir = rtl ? "rtl" : "ltr";
     document.querySelectorAll("[data-t]").forEach((e) => (e.textContent = t(e.dataset.t)));
     const lb = $("lang"); lb.textContent = rtl ? "English" : "العربية"; lb.lang = rtl ? "en" : "ar"; const fk = view === "city" ? "findC" : "find"; $("find").querySelector("span").textContent = $("finder-h").textContent = t(fk); $("find").setAttribute("aria-label", t(fk)); $("seg").hidden = view === "city";
-    ["person", "city"].forEach((v) => { const b = $("v-" + v); b.textContent = t(v === "city" ? "cities" : "people"); if (v === view) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }); $("finder-x").setAttribute("aria-label", t("close")); $("q").placeholder = t(view === "city" ? "findCP" : "findP");
+    $("finder-x").setAttribute("aria-label", t("close")); $("q").placeholder = t(view === "city" ? "findCP" : "findP");
     const seg = $("seg"); seg.querySelectorAll("label").forEach((e) => e.remove());
     ["all", "other", "same"].forEach((m) => { const l = el("label", "", t(m)), i = el("input"); i.type = "radio"; i.name = "mode"; i.checked = m === mode; i.onchange = () => { mode = m; drawChart(); drawNow(); drawLife(); }; l.prepend(i); seg.append(l); });
   }
@@ -561,7 +561,12 @@
   function save() { try { history.replaceState(null, "", view === "city" ? "#city/" + city : (tell ? "#told/" + me + (NARR[me] ? "/" + ({ q: tq, n: "by-" + tn, s: "said" + (ts ? "-" + ts : ""), v: "ver-" + tv })[tby] : "") : (read ? "#read/" : "#") + me)); } catch (e) {} }
   function up() { if ($("who").getBoundingClientRect().top < -80) scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); }
 
+  /* the open section in the menu. Narrations is a view of one person, but it has its own place there */
+  const section = () => (view === "city" ? "city" : tell ? "told" : "person");
+  function drawMenu() { ["person", "city", "told"].forEach((v) => { const a = $("v-" + v); if (v === section()) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }); if (section() !== "told") was = null; }
+
   function draw() {
+    drawMenu();
     document.querySelector(".map").hidden = isRead(); $("life").className = "life"; hidePop();
     if (isRead()) { drawWho(); if (tell) drawTold(); else drawRead(); document.title = `${P[me].name[lang]} — ${lang === "ar" ? "الأعلام" : "Alalaam"}`; return; }
     $("map-h").textContent = view === "city" ? t("mapC").replace("%", CITIES[city][lang]) : t("mapH");
@@ -578,8 +583,11 @@
   $("finder-x").onclick = () => $("finder").close(); $("q").oninput = drawFinder;
   $("finder").addEventListener("click", (e) => { if (e.target === $("finder")) $("finder").close(); });
   $("q").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); const b = $("flist").querySelector("button"); if (b) b.click(); } });
-  $("v-city").onclick = () => { const s = at(P[me], year); goCity(s ? s[0] : "baghdad"); };
-  $("v-person").onclick = () => { if (view === "city") openLife(pin || me); };
+  /* The menu is the same links as on the homepage. Here they keep the person and the year. "was" is the person you left for a life that has narrations. */
+  let was = null; const back = () => { if (was) [me, year] = was; }, menu = (v, open) => ($("v-" + v).onclick = (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); open(e.currentTarget); });
+  menu("city", () => { back(); tell = false; const s = at(P[me], year); goCity(s ? s[0] : "baghdad"); });
+  menu("person", () => { if (section() === "person") return; back(); tell = false; if (view === "city") openLife(pin || me); else { read = false; openLife(me); } });
+  menu("told", (a) => { if (section() === "told" && NARR[me]) return; const id = NARR[me] ? me : parseTold(a.hash.slice(1)); if (id !== me) was = [me, year]; read = false; tell = true; openLife(id); });
   addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h.startsWith("city/")) goCity(h.slice(5)); else if (h.startsWith("told/")) { const x = parseTold(h); if (P[x]) { me = x; read = false; tell = true; view = "person"; pin = null; drawChrome(); draw(); up(); } } else { const rd = h.startsWith("read/"), id = rd ? h.slice(5) : h; if (P[id]) { read = rd; tell = false; openLife(id); } } });
   function parseTold(h) { const [, id, x] = h.split("/"), N = NARR[id]; if (N && x) { if (x.startsWith("by-") && N.who[x.slice(3)]) { tby = "n"; tn = x.slice(3); } else if (N.said && x.split("-")[0] === "said") { tby = "s"; ts = N.said.some((q) => q.s === x.slice(5)) ? x.slice(5) : ""; } else if (N.vers && N.vers.some((v) => "ver-" + v.id === x)) { tby = "v"; tv = x.slice(4); tr = 0; } else if (N.qs.some((q) => q.id === x)) { tby = "q"; tq = x; } } return id; }
   let h = location.hash.slice(1); if (h.startsWith("told/") && P[h.split("/")[1]]) { tell = true; h = parseTold(h); }
